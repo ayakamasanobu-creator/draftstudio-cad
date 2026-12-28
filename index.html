@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="ja" data-theme="light">
 <head>
@@ -1031,6 +1030,11 @@ button:disabled { opacity: 0.34; cursor: not-allowed; }
   #canvas-container { position: fixed; inset: 0; }
 }
 </style>
+<meta name="theme-color" content="#2563eb">
+<meta name="description" content="ブラウザで使える次世代2D CADスタジオ">
+<meta name="apple-mobile-web-app-title" content="DraftStudio">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
 </head>
 <body>
 <div id="app">
@@ -8417,6 +8421,14 @@ window.addEventListener('DOMContentLoaded', () => {
   window.app = new DraftStudioApp();
 });
 </script>
+
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js', { scope: '/' })
+      .catch(error => console.warn('DraftStudio offline support could not start:', error));
+  });
+}
+</script>
 </body>
 </html>
-```
